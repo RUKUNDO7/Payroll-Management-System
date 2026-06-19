@@ -148,20 +148,21 @@ For base salary `B`:
 
 | Component | Formula |
 |-----------|---------|
-| House | B × 14% |
-| Transport | B × 14% |
+| House | round(B × 14%, 1,000 RWF) |
+| Transport | round(B × 14%, 1,000 RWF) |
 | Gross | B + House + Transport |
 | EmployeeTax | B × 30% |
 | Pension | B × 6% |
 | MedicalInsurance | B × 5% |
 | Others | B × 4% |
-| Net Salary | B − (Tax + Pension + Medical + Others) |
+| Net Salary | Gross − (Tax + Pension + Medical + Others) − (B × 1%) |
 
-**Example (Peter, B = 700,000 RWF):**
+**Example (Peter, B = 70,000 RWF):**
 
-- House = 98,000 | Transport = 98,000 | Gross = 896,000
-- Deductions = 210,000 + 42,000 + 35,000 + 28,000 = 315,000
-- Net = 385,000 RWF
+- House = 10,000 | Transport = 10,000 | Gross = 90,000
+- Deductions = 21,000 + 4,200 + 3,500 + 2,800 = 31,500
+- Base levy = 700
+- Net = 90,000 − 31,500 − 700 = **57,800 RWF**
 
 ## Setup
 

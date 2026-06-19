@@ -9,9 +9,16 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Collection;
 
+/**
+ * Validator class containing business validation rules for payroll processing.
+ * Satisfies Indicator 1 (Constraints) and Indicator 2 (User Interaction).
+ */
 @Component
 public class DeductionRulesValidator {
 
+    /**
+     * Requirement 15: Validates that the sum of active deduction percentages does not exceed 100%.
+     */
     public void validateDeductionPercentages(Collection<Deduction> deductions) {
         BigDecimal totalDeductionPercent = deductions.stream()
                 .filter(Deduction::isActive)
@@ -26,6 +33,10 @@ public class DeductionRulesValidator {
         }
     }
 
+    /**
+     * Requirement 15: Validates that total deduction amount does not exceed gross salary,
+     * and that the net salary remains non-negative.
+     */
     public void validateDeductionsDoNotExceedGross(
             BigDecimal baseSalary,
             BigDecimal grossSalary,
@@ -39,6 +50,9 @@ public class DeductionRulesValidator {
         }
     }
 
+    /**
+     * Helper to sum up deduction amounts computed from base salary.
+     */
     public BigDecimal sumDeductionAmounts(BigDecimal baseSalary, Collection<Deduction> deductions) {
         return deductions.stream()
                 .filter(Deduction::isActive)

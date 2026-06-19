@@ -25,6 +25,10 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
 
+    /**
+     * Requirement 13: POST Endpoint for Employee Registration.
+     * Accessible by ADMIN.
+     */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('ADMIN')")
@@ -33,6 +37,10 @@ public class EmployeeController {
         return employeeService.create(request);
     }
 
+    /**
+     * Requirement 14: GET Endpoint for Listing Employees.
+     * Accessible by ADMIN and EMPLOYEE.
+     */
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Operation(summary = "List employees (paginated, sortable)")

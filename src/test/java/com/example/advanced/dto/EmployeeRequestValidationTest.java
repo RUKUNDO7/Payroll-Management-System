@@ -71,7 +71,7 @@ class EmployeeRequestValidationTest {
         employment.setEmployeeId("EMP001");
         employment.setDepartment("Finance");
         employment.setPosition("Accountant");
-        employment.setSalary(new BigDecimal("700000"));
+        employment.setSalary(new BigDecimal("70000"));
         employment.setStatus(com.example.advanced.entity.EmploymentStatus.ACTIVE);
         employment.setJoiningDate(LocalDate.of(2018, 1, 10));
         request.setEmployment(employment);

@@ -29,7 +29,23 @@ class PayrollCalculatorTest {
     }
 
     @Test
-    void computesPeterExampleFromSpec() {
+    void computesPeterExamExampleAt70kBase() {
+        PayrollCalculator.PayrollComputation result =
+                calculator.compute(new BigDecimal("70000.00"), deductions);
+
+        assertEquals(new BigDecimal("70000.00"), result.baseSalary());
+        assertEquals(new BigDecimal("10000.00"), result.house());
+        assertEquals(new BigDecimal("10000.00"), result.transport());
+        assertEquals(new BigDecimal("90000.00"), result.gross());
+        assertEquals(new BigDecimal("21000.00"), result.tax());
+        assertEquals(new BigDecimal("4200.00"), result.pension());
+        assertEquals(new BigDecimal("3500.00"), result.medical());
+        assertEquals(new BigDecimal("2800.00"), result.other());
+        assertEquals(new BigDecimal("57800.00"), result.netSalary());
+    }
+
+    @Test
+    void computesLargeBaseWithoutChangingRoundedAllowances() {
         PayrollCalculator.PayrollComputation result =
                 calculator.compute(new BigDecimal("700000.00"), deductions);
 
@@ -37,11 +53,7 @@ class PayrollCalculatorTest {
         assertEquals(new BigDecimal("98000.00"), result.house());
         assertEquals(new BigDecimal("98000.00"), result.transport());
         assertEquals(new BigDecimal("896000.00"), result.gross());
-        assertEquals(new BigDecimal("210000.00"), result.tax());
-        assertEquals(new BigDecimal("42000.00"), result.pension());
-        assertEquals(new BigDecimal("35000.00"), result.medical());
-        assertEquals(new BigDecimal("28000.00"), result.other());
-        assertEquals(new BigDecimal("385000.00"), result.netSalary());
+        assertEquals(new BigDecimal("574000.00"), result.netSalary());
     }
 
     private Deduction deduction(String name, String percentage, DeductionCategory category) {

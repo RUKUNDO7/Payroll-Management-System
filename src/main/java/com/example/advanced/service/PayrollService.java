@@ -67,15 +67,20 @@ public class PayrollService {
         this.entityManager = entityManager;
     }
 
-    /** Stage computed payroll for all ACTIVE employees; does not create payslips yet. */
+    /**
+     * Stage computed payroll for all ACTIVE employees; does not create payslips yet.
+     * Satisfies Requirement 10 (Prevent Duplicate Payroll) and Requirement 11 (Only Active Employees).
+     */
     public PayrollRunResponse generatePayroll(PayrollGenerateRequest request) {
         validatePayrollPeriod(request.getMonth(), request.getYear());
 
+        // Requirement 10: Prevent duplicate payroll generation for the same period.
         if (payrollRunRepository.existsByMonthAndYear(request.getMonth(), request.getYear())) {
             throw new DuplicateResourceException(
                     "Payroll already generated for " + request.getMonth() + "/" + request.getYear());
         }
 
+        // Requirement 11: Retrieve only employees whose status is ACTIVE.
         List<Employment> activeEmployments = employmentRepository.findByStatus(EmploymentStatus.ACTIVE);
         if (activeEmployments.isEmpty()) {
             throw new BusinessRuleException("No active employees found for payroll generation");
@@ -94,6 +99,8 @@ public class PayrollService {
             validateEmploymentEligibleForPayroll(employment);
 
             Employee employee = employment.getEmployee();
+            
+            // Requirement 10: Prevent duplicate payroll entry for the same employee in the same period.
             if (payrollEntryRepository.existsByEmployeeIdAndMonthAndYear(
                     employee.getId(), request.getMonth(), request.getYear())) {
                 throw new DuplicateResourceException(
@@ -101,6 +108,7 @@ public class PayrollService {
                                 + " in " + request.getMonth() + "/" + request.getYear());
             }
 
+            // Requirement 10: Prevent duplicate payslip for the same employee in the same period.
             if (payslipRepository.existsByEmployeeIdAndMonthAndYear(
                     employee.getId(), request.getMonth(), request.getYear())) {
                 throw new DuplicateResourceException(
@@ -142,6 +150,7 @@ public class PayrollService {
 
     /**
      * Calls PostgreSQL approve_payroll procedure: inserts payslips and fires notification trigger.
+     * Satisfies Requirement 12 (Payslip status update to PAID via insert trigger).
      */
     public PayrollRunResponse approvePayroll(Long payrollRunId) {
         PayrollRun payrollRun = payrollRunRepository.findById(payrollRunId)
@@ -157,6 +166,8 @@ public class PayrollService {
             throw new BusinessRuleException("Cannot approve payroll run with no entries");
         }
 
+        // Call the database procedure. The procedure handles copying entries to payslips,
+        // and database triggers automatically handle generating messages and updating status to PAID.
         entityManager.createNativeQuery("CALL approve_payroll(:runId, :institution)")
                 .setParameter("runId", payrollRunId)
                 .setParameter("institution", institution)

@@ -16,15 +16,15 @@ class PayrollCsvWriterTest {
         PayrollExportRow row = new PayrollExportRow(
                 "EMP001",
                 "Peter Mugisha",
-                new BigDecimal("700000.00"),
-                new BigDecimal("98000.00"),
-                new BigDecimal("98000.00"),
-                new BigDecimal("896000.00"),
-                new BigDecimal("210000.00"),
-                new BigDecimal("42000.00"),
-                new BigDecimal("35000.00"),
-                new BigDecimal("28000.00"),
-                new BigDecimal("385000.00"),
+                new BigDecimal("70000.00"),
+                new BigDecimal("10000.00"),
+                new BigDecimal("10000.00"),
+                new BigDecimal("90000.00"),
+                new BigDecimal("21000.00"),
+                new BigDecimal("4200.00"),
+                new BigDecimal("3500.00"),
+                new BigDecimal("2800.00"),
+                new BigDecimal("57800.00"),
                 "PAID",
                 6,
                 2026
@@ -36,7 +36,7 @@ class PayrollCsvWriterTest {
         assertTrue(text.contains("EmpId,Name,Base,House,Transport,Gross,Tax,Pension,Medical,Other,NetSalary,Status,Month,Year"));
         assertTrue(text.contains("EMP001"));
         assertTrue(text.contains("Peter Mugisha"));
-        assertTrue(text.contains("385000.00"));
+        assertTrue(text.contains("57800.00"));
         assertTrue(text.contains("PAID"));
     }
 }

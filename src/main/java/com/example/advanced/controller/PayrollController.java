@@ -37,6 +37,10 @@ public class PayrollController {
         this.payrollExportService = payrollExportService;
     }
 
+    /**
+     * Requirement 13: POST Endpoint for triggering payroll generation.
+     * Accessible by ADMIN.
+     */
     @PostMapping("/generate")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('ADMIN')")

@@ -27,6 +27,10 @@ public class PayslipController {
         this.payrollService = payrollService;
     }
 
+    /**
+     * Requirement 14: GET Endpoint to retrieve individual payslip by ID.
+     * Accessible by ADMIN and the EMPLOYEE owning the payslip.
+     */
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Operation(summary = "Get payslip by ID")
@@ -34,6 +38,10 @@ public class PayslipController {
         return payrollService.getPayslip(id);
     }
 
+    /**
+     * Requirement 14: GET Endpoint to retrieve payslips of a specific employee (paginated).
+     * Accessible by ADMIN and the EMPLOYEE.
+     */
     @GetMapping("/employee/{employeeId}")
     @PreAuthorize("hasAnyRole('ADMIN', 'EMPLOYEE')")
     @Operation(summary = "Get payslips for an employee (paginated, sortable)")

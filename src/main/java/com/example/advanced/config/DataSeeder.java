@@ -60,7 +60,7 @@ public class DataSeeder {
         repository.save(createEmployee(
                 "Peter", "Mugisha", "peter.mugisha@gov.rw", "GASABO", "+250788100001",
                 LocalDate.of(1985, 3, 15), "EMP001", "Finance", "Accountant",
-                new BigDecimal("700000.00"), EmploymentStatus.ACTIVE, LocalDate.of(2018, 1, 10)));
+                new BigDecimal("70000.00"), EmploymentStatus.ACTIVE, LocalDate.of(2018, 1, 10)));
 
         repository.save(createEmployee(
                 "Alice", "Uwase", "alice.uwase@gov.rw", "MUSANZE", "+250788200002",
